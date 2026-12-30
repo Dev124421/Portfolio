@@ -4,95 +4,217 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dev Bansal — Portfolio</title>
-  <meta name="description" content="Android developer and CS student building apps with Kotlin, Firebase, Supabase, and Python." />
+  <meta name="description" content="Android Developer and Applied AI Builder working with Kotlin, Jetpack Compose, Firebase, Supabase, and Python." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <a href="#top" class="brand">dev.</a>
-    <nav>
+  <svg class="sr-only" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.22  0 0 0 0 0.18  0 0 0 0.045 0" in="noise" result="grain" />
+      </filter>
+    </defs>
+  </svg>
+  <div class="paper-overlay" aria-hidden="true">
+    <svg class="grain-svg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100%" height="100%" filter="url(#paper-grain)" />
+    </svg>
+  </div>
+
+  <header class="site-nav" id="site-nav">
+    <a href="#hero" class="nav-brand" id="nav-brand">dev<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="Primary">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
+      <a href="#work">Work</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button type="button" class="pill-btn pill-dark nav-cta" data-open-contact>
+      <span>Let's talk</span>
+      <span class="btn-arrow" aria-hidden="true">↗</span>
+    </button>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <p>hi, i'm dev</p>
-      <h1>Portfolio</h1>
-      <p>I build Android apps and small tools using Kotlin, AI APIs, and Python.</p>
-      <div class="hero-actions">
-        <a href="#projects">See my work</a>
-        <a href="#contact">Get in touch</a>
+  <main class="paper-page" id="paper-page">
+    <svg class="ink-thread-svg" id="ink-thread-svg" aria-hidden="true">
+      <path id="ink-thread-path" class="ink-thread-path" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <svg class="ink-marks-svg" id="ink-marks-svg" aria-hidden="true"></svg>
+
+    <!-- Hero -->
+    <section class="hero-section" id="hero">
+      <canvas class="doodle-canvas" id="doodle-canvas" aria-label="Interactive drawing canvas"></canvas>
+
+      <div class="hero-inner">
+        <p class="hero-intro handwriting" id="hero-intro">hi, i'm <span id="hero-name">dev</span></p>
+
+        <div class="hero-word-wrap" id="hero-word-wrap">
+          <svg class="hero-word-svg" id="hero-word-svg" viewBox="0 0 920 265" role="img" aria-label="portfolio">
+            <g class="portfolio-strokes" fill="none" stroke="#1b2b8a" stroke-linecap="round" stroke-linejoin="round">
+              <path id="hw-p1" d="M 55 152 C 74 140, 96 105, 114 78 L 93 228" stroke-width="6.5" />
+              <path id="hw-p2" d="M 103 116 C 122 86, 166 84, 174 114 C 181 142, 148 164, 116 150 C 102 144, 128 156, 174 142" stroke-width="6" />
+              <path id="hw-o1" d="M 228 101 C 194 96, 178 134, 198 151 C 222 169, 258 144, 248 113 C 242 96, 224 96, 222 108 C 220 124, 246 130, 276 112" stroke-width="6" />
+              <path id="hw-r" d="M 276 112 C 288 102, 304 88, 306 100 C 307 109, 297 122, 294 146 C 292 158, 314 156, 338 132" stroke-width="6" />
+              <path id="hw-t1" d="M 338 132 C 362 108, 388 68, 400 38 L 368 146 C 364 162, 392 160, 418 134" stroke-width="6.2" />
+              <path id="hw-f1" d="M 418 134 C 446 106, 488 58, 496 32 C 503 12, 480 18, 470 50 L 428 222 C 420 248, 402 252, 402 232 C 402 204, 434 152, 482 142" stroke-width="6.2" />
+              <path id="hw-o2" d="M 526 102 C 492 98, 478 138, 498 153 C 522 170, 558 144, 548 114 C 542 96, 524 96, 522 108 C 520 124, 548 130, 578 108" stroke-width="6" />
+              <path id="hw-l" d="M 578 108 C 606 86, 636 48, 640 30 C 644 16, 626 24, 614 60 L 584 146 C 578 164, 608 160, 634 134" stroke-width="6.2" />
+              <path id="hw-i" d="M 634 134 C 652 116, 668 96, 672 90 L 652 144 C 648 160, 674 158, 702 134" stroke-width="6" />
+              <path id="hw-o3" d="M 744 102 C 708 98, 694 138, 716 153 C 742 170, 778 144, 766 114 C 760 96, 740 96, 738 110 C 736 128, 778 130, 822 108 C 858 90, 886 106, 868 138" stroke-width="6" />
+              <path id="hw-tbar" d="M 358 84 C 382 81, 412 79, 434 80" stroke-width="5" />
+              <path id="hw-fbar" d="M 426 112 C 452 109, 480 107, 498 108" stroke-width="5" />
+              <path id="hw-idot" d="M 684 62 L 686 64" stroke-width="8" />
+            </g>
+            <path id="hw-tail-link" class="hw-tail-link" d="M 868 138 C 846 178, 796 198, 698 198 L 418 198 C 362 198, 338 206, 326 232" fill="none" stroke="#2d2e35" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h1 class="hero-tagline">I build apps you <em>actually</em> want to use.</h1>
+        <p class="hero-subcopy">
+          Android developer working with Kotlin, AI pipelines, and Python scripts. Mostly things I wish existed.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#work" class="pill-btn pill-dark">See my work</a>
+          <button type="button" class="pill-btn pill-outline" data-open-contact>
+            <span>Let's talk</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-hint-bar">
+        <p class="hero-hint handwriting">psst... draw up here, then scroll <span aria-hidden="true">✎</span></p>
+        <button type="button" class="clear-doodle-btn" id="clear-doodle-btn" hidden>clear ink</button>
       </div>
     </section>
 
-    <section id="about">
-      <h2>About</h2>
-      <p>
-        I'm Dev Bansal, a 2nd-year B.Tech CSE student at AKGEC. I mostly work on Android
-        apps with Kotlin and Jetpack Compose, and experiment with Firebase, Supabase,
-        and Python automation on the side.
-      </p>
+    <!-- About -->
+    <section class="section about-section" id="about">
+      <div class="content-wrap">
+        <span class="eyebrow">ABOUT</span>
+        <h2 class="ink-heading reveal-ink" data-ink-target="about" id="about-heading">
+          part builder, fully<br />curious.
+        </h2>
+        <p class="about-copy">
+          I'm <span id="about-name">Dev</span>, a 2nd-year CS student building Android apps with <strong>Kotlin, Jetpack Compose &amp; XML</strong>, usually backed by <strong>Supabase, Appwrite, Firebase or MongoDB</strong>. I like taking messy everyday problems and turning them into small apps that actually work.
+        </p>
+
+        <div class="skill-chips" id="skill-chips">
+          <span class="chip">Kotlin</span>
+          <span class="chip">Jetpack Compose</span>
+          <span class="chip">Material 3 &amp; XML</span>
+          <span class="chip">Supabase</span>
+          <span class="chip">Appwrite</span>
+          <span class="chip">Gemini &amp; Groq</span>
+          <span class="chip">Room (SQLite)</span>
+          <span class="chip">WebSockets</span>
+          <span class="chip">Python</span>
+          <span class="chip">HTML / CSS / JS</span>
+        </div>
+      </div>
     </section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <ul>
-        <li><strong>Languages:</strong> Kotlin, Python, JavaScript, HTML, CSS</li>
-        <li><strong>Android:</strong> Jetpack Compose, Material 3, XML, Room, WebSockets</li>
-        <li><strong>Backend &amp; Cloud:</strong> Firebase, Supabase, Appwrite, MongoDB, Cloudinary</li>
-        <li><strong>AI &amp; Tools:</strong> Gemini API, Groq, Whisper, FFmpeg</li>
-      </ul>
+    <!-- Education & Skills -->
+    <section class="section process-section" id="skills">
+      <div class="content-wrap">
+        <span class="eyebrow">EDUCATION &amp; SKILLS</span>
+        <h2 class="ink-heading reveal-ink" data-ink-target="skills" id="process-heading">
+          Where I study &amp;<br />what I build with.
+        </h2>
+
+        <div class="process-timeline" id="process-timeline">
+          <article class="process-step step-left" data-step="1">
+            <div class="step-head">
+              <span class="step-num" id="step-num-1">1</span>
+              <h3 class="step-title">Education</h3>
+            </div>
+            <p class="step-desc"><strong>2nd Year, B.Tech CSE</strong> at <strong>AKGEC</strong> — learning the fundamentals while shipping projects on the side.</p>
+          </article>
+
+          <article class="process-step step-right" data-step="2">
+            <div class="step-head">
+              <span class="step-num" id="step-num-2">2</span>
+              <h3 class="step-title">Languages &amp; Android</h3>
+            </div>
+            <p class="step-desc"><strong>Kotlin, Python, JS, HTML &amp; CSS.</strong> Jetpack Compose, Material 3, XML layouts, Room, RecyclerView, and OkHttp WebSockets.</p>
+          </article>
+
+          <article class="process-step step-left" data-step="3">
+            <div class="step-head">
+              <span class="step-num" id="step-num-3">3</span>
+              <h3 class="step-title">Backend &amp; Cloud</h3>
+            </div>
+            <p class="step-desc"><strong>Supabase, Appwrite, Firebase</strong> (Auth, Firestore), <strong>MongoDB</strong>, Cloudinary, and REST APIs.</p>
+          </article>
+
+          <article class="process-step step-right" data-step="4">
+            <div class="step-head">
+              <span class="step-num" id="step-num-4">4</span>
+              <h3 class="step-title">AI &amp; Automation</h3>
+            </div>
+            <p class="step-desc"><strong>Gemini API, Groq</strong> (Whisper &amp; Llama), Edge TTS, Whisper, FFmpeg, and Python video automation.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="projects">
-      <h2>Projects</h2>
+    <!-- Selected Work -->
+    <section class="section work-section" id="work">
+      <div class="content-wrap work-wrap">
+        <div class="work-header">
+          <div>
+            <span class="eyebrow">SELECTED WORK</span>
+            <h2 class="ink-heading reveal-ink" data-ink-target="work" id="work-heading">Things I've made.</h2>
+          </div>
 
-      <article>
-        <h3>Inkora</h3>
-        <p>Native Kotlin blogging app with Firebase Auth, Cloud Firestore CRUD, and Cloudinary image uploads.</p>
-        <a href="https://github.com/Dev124421/Inkora" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </article>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="android" role="tab" aria-selected="false">Android</button>
+            <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Backend</button>
+            <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web</button>
+          </div>
+        </div>
 
-      <article>
-        <h3>Smart Community</h3>
-        <p>Real-time chat app with Kotlin, React, Node.js WebSockets, and a FastAPI moderation service.</p>
-        <a href="https://github.com/Dev124421/smart-community" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </article>
-
-      <article>
-        <h3>FitTrack</h3>
-        <p>Multi-page fitness and productivity web app with habit tracking, water log, Pomodoro timer, and sleep tracker.</p>
-        <a href="https://github.com/Dev124421/FitTrack" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </article>
-
-      <article>
-        <h3>BMI Calculator</h3>
-        <p>Kotlin Android utility combining a BMI calculator with a simple currency converter.</p>
-        <a href="https://github.com/Dev124421/Dev_Kotlin_Task_2" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </article>
+        <div class="work-grid" id="work-grid"></div>
+      </div>
     </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Open to internships, collabs, or talking about Android and AI projects.</p>
-      <ul>
-        <li><a href="mailto:bansaldev2007@gmail.com">bansaldev2007@gmail.com</a></li>
-        <li><a href="https://github.com/Dev124421" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/dev-bansal-726694378/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="https://www.instagram.com/devbansal_08/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-      </ul>
+    <!-- Contact -->
+    <section class="section contact-section" id="contact">
+      <div class="content-wrap contact-wrap">
+        <span class="eyebrow">CONTACT</span>
+        <h2 class="ink-heading contact-heading reveal-ink" data-ink-target="contact" id="contact-heading">
+          Let's build<br />something worth<br />using.
+        </h2>
+
+        <div class="contact-cta-wrap" id="contact-cta-wrap">
+          <button type="button" class="pill-btn pill-dark contact-pill" id="contact-pill" data-open-contact>
+            <span id="contact-btn-label">say hi to dev</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </button>
+          <span class="heart-anchor" id="heart-anchor" aria-hidden="true"></span>
+        </div>
+
+        <div class="contact-links">
+          <a href="#" id="link-github" target="_blank" rel="noopener noreferrer">github</a>
+          <a href="#" id="link-linkedin" target="_blank" rel="noopener noreferrer">linkedin</a>
+          <a href="#" id="link-instagram" target="_blank" rel="noopener noreferrer">instagram</a>
+          <button type="button" class="link-btn" id="copy-email-btn">email me</button>
+        </div>
+
+        <footer class="paper-footer">
+          <p class="footer-left" id="footer-copy">© 2026 Dev · built with HTML, CSS &amp; JS</p>
+          <a href="#hero" class="footer-right">back to top ↑</a>
+        </footer>
+      </div>
     </section>
   </main>
-
-  <footer>
-    <p>© 2026 Dev Bansal</p>
-  </footer>
 </body>
 </html>
