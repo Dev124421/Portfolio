@@ -2,7 +2,7 @@
 
 A personal paper-notebook portfolio built with HTML5, CSS3, and Vanilla JavaScript — no build tools or frameworks.
 
-**Live Site:** [https://iridescent-unicorn-e55b10.netlify.app](https://iridescent-unicorn-e55b10.netlify.app)
+**Live Site:** [https://iridescent-unicorn-e55b10.netlify.app](https://dev124421portfolio.netlify.app)
 
 ## Features
 - Opening cursive **`portfolio`** SVG animation traced by a royal-blue pen
