@@ -8,6 +8,7 @@ const PROFILE = {
   fullName: "Dev Bansal",
   brand: "dev",
   email: "bansaldev2007@gmail.com",
+  contactFormEmail: "appdevtrial2007@gmail.com",
   github: "https://github.com/Dev124421",
   linkedin: "https://www.linkedin.com/in/dev-bansal-726694378/",
   instagram: "https://www.instagram.com/devbansal_08/",
@@ -719,7 +720,7 @@ function initUIControls() {
     const message = form.elements.message.value.trim();
     const subject = encodeURIComponent(`Portfolio note from ${name}`);
     const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${PROFILE.contactFormEmail}?subject=${subject}&body=${body}`;
     showToast("Opening your email client...");
     form.reset();
     closeAllModals();
